@@ -1,0 +1,153 @@
+2025-09-04 15:14:32,587 INFO: 
+                ____                _       _____  ____
+               / __ ) ____ _ _____ (_)_____/ ___/ / __ \
+              / __  |/ __ `// ___// // ___/\__ \ / /_/ /
+             / /_/ // /_/ /(__  )/ // /__ ___/ // _, _/
+            /_____/ \__,_//____//_/ \___//____//_/ |_|
+     ______                   __   __                 __      __
+    / ____/____   ____   ____/ /  / /   __  __ _____ / /__   / /
+   / / __ / __ \ / __ \ / __  /  / /   / / / // ___// //_/  / /
+  / /_/ // /_/ // /_/ // /_/ /  / /___/ /_/ // /__ / /<    /_/
+  \____/ \____/ \____/ \____/  /_____/\____/ \___//_/|_|  (_)
+    
+Version Information: 
+	BasicSR: 1.4.2
+	PyTorch: 2.5.1+cu118
+	TorchVision: 0.20.1+cu118
+2025-09-04 15:14:32,587 INFO: 
+  name: test_CATANet_x3
+  model_type: CATANetModel
+  scale: 3
+  num_gpu: 1
+  manual_seed: 3407
+  datasets:[
+    test_1:[
+      name: Set5
+      type: PairedImageDataset
+      dataroot_gt: C:\Users\86199\Desktop\datasets\Set5\x4\HR
+      dataroot_lq: C:\Users\86199\Desktop\datasets\Set5\x4\LR
+      filename_tmpl: {}
+      io_backend:[
+        type: disk
+      ]
+      phase: test
+      scale: 3
+    ]
+    test_2:[
+      name: Set14
+      type: PairedImageDataset
+      dataroot_gt: C:\Users\86199\Desktop\datasets\Set14\x4\HR
+      dataroot_lq: C:\Users\86199\Desktop\datasets\Set14\x4\LR
+      filename_tmpl: {}
+      io_backend:[
+        type: disk
+      ]
+      phase: test
+      scale: 3
+    ]
+    test_3:[
+      name: B100
+      type: PairedImageDataset
+      dataroot_gt: C:\Users\86199\Desktop\datasets\B100\x4\HR
+      dataroot_lq: C:\Users\86199\Desktop\datasets\B100\x4\LR
+      filename_tmpl: {}
+      io_backend:[
+        type: disk
+      ]
+      phase: test
+      scale: 3
+    ]
+    test_4:[
+      name: Urban100
+      type: PairedImageDataset
+      dataroot_gt: C:\Users\86199\Desktop\datasets\Urban100\x4\HR
+      dataroot_lq: C:\Users\86199\Desktop\datasets\Urban100\x4\LR
+      filename_tmpl: {}
+      io_backend:[
+        type: disk
+      ]
+      phase: test
+      scale: 3
+    ]
+    test_5:[
+      name: Manga109
+      type: PairedImageDataset
+      dataroot_gt: C:\Users\86199\Desktop\datasets\Manga109\x4\HR
+      dataroot_lq: C:\Users\86199\Desktop\datasets\Manga109\x4\LR
+      filename_tmpl: {}
+      io_backend:[
+        type: disk
+      ]
+      phase: test
+      scale: 3
+    ]
+  ]
+  network_g:[
+    type: CATANet
+    upscale: 3
+  ]
+  path:[
+    pretrain_network_g: C:\Users\86199\Documents\Tencent Files\956434872\postgrad\CATANet-main\pretrained_models\x3.pth
+    strict_load_g: True
+    results_root: C:\Users\86199\Documents\Tencent Files\956434872\postgrad\CATANet-main\results\CATANet\test_CATANet_x3
+    log: C:\Users\86199\Documents\Tencent Files\956434872\postgrad\CATANet-main\results\CATANet\test_CATANet_x3
+    visualization: C:\Users\86199\Documents\Tencent Files\956434872\postgrad\CATANet-main\results\CATANet\test_CATANet_x3\visualization
+  ]
+  val:[
+    save_img: True
+    suffix: CATANet
+    metrics:[
+      psnr:[
+        type: calculate_psnr_pt
+        crop_border: 3
+        test_y_channel: True
+      ]
+      ssim:[
+        type: calculate_ssim_pt
+        crop_border: 3
+        test_y_channel: True
+      ]
+    ]
+  ]
+  dist: False
+  rank: 0
+  world_size: 1
+  auto_resume: False
+  is_train: False
+
+2025-09-04 15:14:32,588 INFO: Dataset [PairedImageDataset] - Set5 is built.
+2025-09-04 15:14:32,588 INFO: Number of test images in Set5: 5
+2025-09-04 15:14:32,590 INFO: Dataset [PairedImageDataset] - Set14 is built.
+2025-09-04 15:14:32,590 INFO: Number of test images in Set14: 14
+2025-09-04 15:14:32,599 INFO: Dataset [PairedImageDataset] - B100 is built.
+2025-09-04 15:14:32,599 INFO: Number of test images in B100: 100
+2025-09-04 15:14:32,606 INFO: Dataset [PairedImageDataset] - Urban100 is built.
+2025-09-04 15:14:32,606 INFO: Number of test images in Urban100: 100
+2025-09-04 15:14:32,614 INFO: Dataset [PairedImageDataset] - Manga109 is built.
+2025-09-04 15:14:32,614 INFO: Number of test images in Manga109: 109
+2025-09-04 15:14:32,645 INFO: Network [CATANet] is created.
+2025-09-04 15:14:32,751 INFO: Network: CATANet, with parameters: 549,635
+2025-09-04 15:14:32,751 INFO: #Params of CATANet: 549.6350 [K]
+2025-09-04 15:14:32,771 INFO: Loading CATANet model from C:\Users\86199\Documents\Tencent Files\956434872\postgrad\CATANet-main\pretrained_models\x3.pth, with param key: [params].
+2025-09-04 15:14:32,806 INFO: Model [CATANetModel] is created.
+2025-09-04 15:14:32,806 INFO: Testing Set5...
+2025-09-04 15:14:34,402 INFO: Validation Set5
+	 # psnr: 12.2079	Best: 12.2079 @ test_CATANet_x3 iter
+	 # ssim: 0.2958	Best: 0.2958 @ test_CATANet_x3 iter
+
+2025-09-04 15:14:34,402 INFO: Testing Set14...
+2025-09-04 15:14:40,056 INFO: Validation Set14
+	 # psnr: 12.6286	Best: 12.6286 @ test_CATANet_x3 iter
+	 # ssim: 0.2657	Best: 0.2657 @ test_CATANet_x3 iter
+
+2025-09-04 15:14:40,056 INFO: Testing B100...
+2025-09-04 15:15:04,292 INFO: Validation B100
+	 # psnr: 13.9985	Best: 13.9985 @ test_CATANet_x3 iter
+	 # ssim: 0.3175	Best: 0.3175 @ test_CATANet_x3 iter
+
+2025-09-04 15:15:04,292 INFO: Testing Urban100...
+2025-09-04 15:19:53,882 INFO: Validation Urban100
+	 # psnr: 11.8613	Best: 11.8613 @ test_CATANet_x3 iter
+	 # ssim: 0.2538	Best: 0.2538 @ test_CATANet_x3 iter
+
+2025-09-04 15:19:53,883 INFO: Testing Manga109...
